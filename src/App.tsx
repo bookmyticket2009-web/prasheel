@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import { profile } from './data/profile'
 import { SmoothScrollProvider, useSmoothScroll } from './hooks/useSmoothScroll'
 import { useMediaQuery, usePrefersReducedMotion } from './hooks/useMediaQuery'
@@ -209,6 +210,7 @@ export default function App() {
       >
         <Portfolio reducedMotion={reducedMotion} compact={compact} mobileNav={mobileNav} />
       </ErrorBoundary>
+      <SpeedInsights />
     </SmoothScrollProvider>
   )
 }

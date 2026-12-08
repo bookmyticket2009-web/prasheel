@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f1e6" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="Prasheel Shah — diploma CSE student at LJ Polytechnic building real things: on-device AI, bakery websites and live ordering systems."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Prasheel Shah — I build things that work." />
+    <meta
+      property="og:description"
+      content="Student developer building real projects: EDITH, Little Hearthe and Steam Squad Momos."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Prasheel Shah — I build things that work.</title>
+    <style>
+      /* Static boot shell: visible before React, and a real fallback if JS fails. */
+      html,
+      body {
+        margin: 0;
+        background: #f7f1e6;
+      }
+      .boot {
+        position: fixed;
+        inset: 0;
+        z-index: 9000;
+        display: grid;
+        place-content: center;
+        gap: 18px;
+        background: #f7f1e6;
+        color: #1a140f;
+        font-family: 'Manrope', system-ui, sans-serif;
+        text-align: center;
+        padding: 24px;
+      }
+      .boot__mark {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        color: #ff4d2e;
+      }
+      .boot__line {
+        width: 132px;
+        height: 1px;
+        margin: 0 auto;
+        background: rgba(26, 20, 15, 0.16);
+        overflow: hidden;
+        position: relative;
+      }
+      .boot__line::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: #ff4d2e;
+        transform-origin: left;
+        animation: boot-progress 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+      }
+      .boot__text {
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #7b6e5f;
+      }
+      .boot__error {
+        display: none;
+        max-width: 410px;
+        line-height: 1.6;
+      }
+      .boot__error strong {
+        display: block;
+        margin-bottom: 8px;
+        color: #1a140f;
+        font-size: 15px;
+      }
+      .boot__error a,
+      .boot__error button {
+        margin-top: 16px;
+        display: inline-block;
+        border: 1px solid #ff4d2e;
+        background: transparent;
+        color: #ff4d2e;
+        padding: 10px 18px;
+        font: inherit;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      @keyframes boot-progress {
+        0% { transform: translateX(-100%) scaleX(0.4); }
+        55% { transform: translateX(20%) scaleX(0.6); }
+        100% { transform: translateX(100%) scaleX(0.9); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot__line::after { animation: none; transform: scaleX(1); }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="root">
+      <div class="boot" id="boot-shell">
+        <span class="boot__mark">PRASHEEL.SHAH</span>
+        <span class="boot__line" aria-hidden="true"></span>
+        <span class="boot__text" id="boot-text">Loading the environment</span>
+        <div class="boot__error" id="boot-error" role="alert">
+          <strong>The experience could not start.</strong>
+          This browser may have blocked scripts or WebGL. Reload to try again, or enable hardware acceleration.
+          <br />
+          <button type="button" onclick="window.location.reload()">Reload experience</button>
+        </div>
+      </div>
+    </div>
+    <noscript>
+      <div style="position:fixed;inset:0;display:grid;place-content:center;padding:24px;background:#f7f1e6;color:#1a140f;font-family:system-ui,sans-serif;text-align:center;z-index:9500">
+        <div style="max-width:420px;line-height:1.7">
+          <strong style="font-size:18px">JavaScript is required.</strong><br />
+          This portfolio is an interactive 3D experience. Enable JavaScript and reload the page.
+        </div>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // If the module bundle never initializes, surface a useful recovery state.
+      window.setTimeout(function () {
+        var root = document.getElementById('root');
+        var shell = document.getElementById('boot-shell');
+        if (!root || !shell || !root.querySelector('.boot')) return;
+        document.getElementById('boot-error').style.display = 'block';
+        document.getElementById('boot-text').style.display = 'none';
+        shell.querySelector('.boot__line').style.display = 'none';
+      }, 15000);
+    </script>
+  </body>
+</html>

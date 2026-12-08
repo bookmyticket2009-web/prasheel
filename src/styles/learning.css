@@ -1,0 +1,401 @@
+/* ============================================================
+   Learning — certificate + active course tracks
+   ============================================================ */
+
+.learning {
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 20% 24%, rgba(47, 75, 255, 0.035), transparent 28%),
+    radial-gradient(circle at 84% 76%, rgba(255, 77, 46, 0.03), transparent 32%),
+    var(--void);
+}
+
+.learning__intro {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+.learning__title {
+  font-size: clamp(3rem, 7.4vw, 7.6rem);
+  max-width: 10ch;
+}
+
+.learning__intro-copy {
+  justify-self: end;
+  max-width: 45ch;
+  padding-bottom: 0.5rem;
+  color: var(--bone-dim);
+  font-size: clamp(0.92rem, 1.15vw, 1rem);
+  line-height: 1.8;
+}
+
+.learning__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+  align-items: stretch;
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+}
+
+/* ---------- Certificate ---------- */
+
+.certificate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.3rem, 2.6vw, 2rem);
+  border: 1px solid rgba(255, 77, 46, 0.28);
+  background:
+    radial-gradient(circle at 78% 18%, rgba(255, 77, 46, 0.1), transparent 34%),
+    linear-gradient(155deg, #ffe3d9, #fff8ec 74%);
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 77, 46, 0.08);
+}
+
+.certificate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(26, 20, 15, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 20, 15, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 34% 30%, #000 8%, transparent 74%);
+}
+
+.certificate__top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.certificate__badge {
+  padding: 0.35rem 0.55rem;
+  border: 1px solid rgba(255, 77, 46, 0.46);
+  color: var(--acid);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.certificate__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.certificate__mark {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: clamp(110px, 18vw, 160px);
+  aspect-ratio: 1;
+  margin: clamp(1.4rem, 3vw, 2.4rem) auto clamp(1rem, 2vw, 1.6rem);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 32%, rgba(255, 77, 46, 0.22), transparent 42%),
+    radial-gradient(circle, #ffd6c7 0%, #fff8ec 72%);
+  border: 1px solid rgba(255, 77, 46, 0.25);
+  box-shadow: 0 0 60px rgba(255, 77, 46, 0.1);
+}
+
+.certificate__ring {
+  position: absolute;
+  inset: 8%;
+  border: 1px dashed rgba(255, 77, 46, 0.3);
+  border-radius: 50%;
+  animation: pv-spin 34s linear infinite;
+}
+
+.certificate__ring--two {
+  inset: 20%;
+  border-style: solid;
+  border-color: rgba(47, 75, 255, 0.24);
+  animation: pv-spin 22s linear infinite reverse;
+}
+
+.certificate__glyph {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--acid);
+}
+
+.certificate__body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.certificate__type {
+  color: var(--muted-2);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.certificate__title {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  max-width: 18ch;
+}
+
+.certificate__provider {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.certificate__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+
+.certificate__topics li {
+  padding: 0.28rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1px;
+  color: var(--bone-dim);
+  font-size: 7px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.certificate__foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: clamp(1.4rem, 3vw, 2.2rem);
+  color: var(--muted-2);
+  font-size: 7px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Courses ---------- */
+
+.learning__courses {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.1rem, 2.4vw, 1.8rem);
+  border: 1px solid var(--line);
+  background: rgba(26, 20, 15, 0.015);
+}
+
+.learning__courses-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted-2);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.learning__courses ul {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.2rem;
+}
+
+.course-row {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr auto;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.course-row__index {
+  color: var(--muted-2);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+
+.course-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.course-row__main strong {
+  color: var(--bone);
+  font-family: var(--display);
+  font-size: clamp(0.92rem, 1.25vw, 1.08rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.course-row__main span {
+  color: var(--muted-2);
+  font-size: 7px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.course-row__status {
+  padding: 0.25rem 0.45rem;
+  border: 1px solid rgba(255, 77, 46, 0.26);
+  color: var(--acid);
+  font-size: 6.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.learning__note {
+  margin-top: auto;
+  padding-top: 1.1rem;
+  color: var(--muted-2);
+  font-size: 7px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Process strip ---------- */
+
+.learning__process {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+}
+
+.learning-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: clamp(1rem, 2.2vw, 1.5rem);
+  border-right: 1px solid var(--line);
+}
+
+.learning-step:last-child {
+  border-right: 0;
+}
+
+.learning-step__index {
+  color: var(--acid);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.learning-step__label {
+  font-family: var(--display);
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--bone);
+}
+
+.learning-step__detail {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.learning-step__arrow {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translate(50%, -50%);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--void);
+  color: var(--acid);
+  font-size: 10px;
+}
+
+@media (max-width: 900px) {
+  .learning__intro {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+    align-items: start;
+  }
+
+  .learning__intro-copy {
+    justify-self: start;
+    max-width: 56ch;
+  }
+
+  .learning__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .learning__title {
+    font-size: clamp(2.8rem, 13vw, 4.6rem);
+  }
+
+  .learning__process {
+    grid-template-columns: 1fr;
+  }
+
+  .learning-step {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .learning-step:last-child {
+    border-bottom: 0;
+  }
+
+  .learning-step__arrow {
+    top: auto;
+    bottom: 0;
+    right: 1.2rem;
+    transform: translateY(50%) rotate(90deg);
+  }
+
+  .certificate__title {
+    max-width: none;
+  }
+}
+
+/* Verification links on completed courses. */
+.course-row__link {
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.course-row__link:hover,
+.course-row__link:focus-visible {
+  background: rgba(255, 77, 46, 0.08);
+  color: var(--bone);
+}

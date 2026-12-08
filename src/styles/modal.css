@@ -1,0 +1,239 @@
+/* ============================================================
+   Project case-study modal
+   ============================================================ */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(0.75rem, 3vw, 2.5rem);
+  background: rgba(26, 20, 15, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.modal__panel {
+  position: relative;
+  width: min(1180px, 100%);
+  margin: 3vh auto;
+  background: #fff6e9;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 60px 160px -40px rgba(0, 0, 0, 0.9);
+}
+
+.modal__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal__eyebrow {
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.modal__close {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--bone);
+  transition: color 0.3s ease, border-color 0.3s ease, transform 0.35s var(--ease);
+}
+
+.modal__close:hover {
+  color: var(--acid);
+  border-color: var(--acid);
+  transform: rotate(90deg);
+}
+
+.modal__close svg {
+  width: 17px;
+  height: 17px;
+}
+
+.modal__visual {
+  position: relative;
+  aspect-ratio: 21 / 9;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal__content {
+  padding: clamp(1.4rem, 4vw, 3.2rem);
+}
+
+.modal__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal__sample {
+  display: inline-block;
+  margin-bottom: 0.7rem;
+  color: var(--acid);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.modal__heading h2 {
+  font-family: var(--display);
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.modal__year {
+  flex: none;
+  color: var(--muted-2);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.modal__copy {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-top: 1.8rem;
+}
+
+.modal__summary {
+  color: var(--bone);
+  font-family: var(--display);
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.modal__copy p:last-child {
+  color: var(--bone-dim);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.modal__meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2.4rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.modal__meta-label {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--muted-2);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.modal__meta p {
+  color: var(--bone-dim);
+  font-size: 0.82rem;
+}
+
+.modal__meta-label--spaced {
+  margin-top: 1.4rem;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.feature-list li {
+  position: relative;
+  padding-left: 1rem;
+  color: var(--bone-dim);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.feature-list li::before {
+  content: '';
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--acid);
+  box-shadow: 0 0 8px rgba(255, 77, 46, 0.55);
+}
+
+.modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.4rem;
+  margin-top: 2.4rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-top: 1px solid var(--line);
+  background: rgba(26, 20, 15, 0.015);
+}
+
+.modal__step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.modal__step:hover {
+  color: var(--acid);
+}
+
+.modal__count {
+  color: var(--muted-2);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+}
+
+.modal-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-content: center;
+  background: rgba(26, 20, 15, 0.9);
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}

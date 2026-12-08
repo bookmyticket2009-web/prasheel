@@ -1,0 +1,302 @@
+/* ============================================================
+   Construction intro — live build overlay + reveal choreography
+   ============================================================ */
+
+.construction-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 8500;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.6s var(--ease);
+}
+
+.construction-intro.is-finishing {
+  opacity: 0;
+}
+
+/* Solid black start. Fades once the foundation is on screen. */
+.construction__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--void);
+  opacity: 1;
+  transition: opacity 0.95s ease;
+}
+
+.construction-intro.is-drawing .construction__veil {
+  opacity: 0;
+}
+
+.construction-intro.is-veiled .construction__veil {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.construction-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- HUD ---------- */
+
+.construction__hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1.1rem, 2.6vw, 1.9rem) clamp(1.2rem, 3.6vw, 2.6rem)
+    clamp(1.8rem, 3.4vw, 2.4rem);
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  pointer-events: none;
+  /* Solid at the top edge, fading out below, so page content scrolling
+     under the HUD is softened instead of colliding with its labels. */
+  background: linear-gradient(
+    to bottom,
+    var(--void) 0%,
+    var(--void) 62%,
+    rgba(247, 241, 230, 0) 100%
+  );
+}
+
+.construction__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--bone);
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+}
+
+.construction__brand span {
+  color: var(--muted-2);
+}
+
+.construction__brand-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--acid);
+  box-shadow: 0 0 12px rgba(255, 77, 46, 0.7);
+  animation: construction-blink 1.6s ease-in-out infinite;
+  flex: none;
+}
+
+@keyframes construction-blink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+}
+
+.construction__step {
+  margin-left: auto;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.construction__label {
+  min-width: 12ch;
+  color: var(--acid);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.construction-intro.is-complete .construction__label {
+  color: var(--acid-soft);
+}
+
+/* ---------- Progress rail ---------- */
+
+.construction__rail {
+  position: absolute;
+  left: clamp(1.2rem, 3.6vw, 2.6rem);
+  right: clamp(1.2rem, 3.6vw, 2.6rem);
+  bottom: clamp(3.3rem, 6vw, 4.2rem);
+  z-index: 2;
+  height: 1px;
+  background: rgba(26, 20, 15, 0.1);
+  overflow: hidden;
+}
+
+.construction__rail span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--acid), var(--cyan));
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0.85;
+}
+
+/* ---------- Footer row ---------- */
+
+.construction__foot {
+  position: absolute;
+  left: clamp(1.2rem, 3.6vw, 2.6rem);
+  right: clamp(1.2rem, 3.6vw, 2.6rem);
+  bottom: clamp(0.9rem, 2.4vw, 1.6rem);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.construction__status {
+  color: var(--muted-2);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.construction__skip {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 1px;
+  background: rgba(247, 241, 230, 0.45);
+  color: var(--bone);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.construction__skip:hover,
+.construction__skip:focus-visible {
+  color: var(--acid);
+  border-color: var(--acid);
+  background: rgba(255, 77, 46, 0.05);
+}
+
+.construction__skip-arrow {
+  transition: transform 0.35s var(--ease);
+}
+
+.construction__skip:hover .construction__skip-arrow {
+  transform: translateX(4px);
+}
+
+/* ============================================================
+   Real-element reveal choreography
+   Elements are hidden without affecting layout, then `.is-built`
+   is applied by the cursor engine as each outline completes.
+   ============================================================ */
+
+html.intro-active {
+  scrollbar-width: none;
+}
+
+html.intro-active::-webkit-scrollbar {
+  display: none;
+}
+
+html.intro-active .site {
+  pointer-events: none;
+  overscroll-behavior: none;
+}
+
+/* The intro HUD owns the top band. The fixed site nav sits in the same
+   space, so hide it until the build finishes and the HUD fades away. */
+html.intro-active .nav {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html.intro-active .build-item {
+  transition: opacity 0.55s var(--ease);
+}
+
+html.intro-active .build-item:not(.is-built) {
+  opacity: 0 !important;
+}
+
+html.intro-active .build-item.is-built {
+  opacity: 1 !important;
+}
+
+/* Live typewriter: the element is visible while its text is being typed,
+   then the original markup (accent dots, line breaks) is restored. */
+html.intro-active .build-item.is-typing {
+  opacity: 1 !important;
+  white-space: pre-line;
+}
+
+html.intro-active .build-item.is-typing::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 0.78em;
+  margin-left: 0.08em;
+  border-radius: 1px;
+  background: var(--acid);
+  vertical-align: -0.06em;
+  animation: construction-caret 0.92s steps(1) infinite;
+}
+
+@keyframes construction-caret {
+  0%,
+  46% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .construction__hud {
+    flex-wrap: wrap;
+    row-gap: 0.45rem;
+  }
+
+  .construction__step {
+    margin-left: 0;
+  }
+
+  .construction__label {
+    margin-left: auto;
+  }
+
+  .construction__status {
+    display: none;
+  }
+
+  .construction__foot {
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .construction-intro {
+    display: none;
+  }
+}

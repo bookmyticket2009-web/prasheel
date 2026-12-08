@@ -1,0 +1,216 @@
+/* ============================================================
+   Work — editorial project rows
+   ============================================================ */
+
+.work {
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 77, 46, 0.028), transparent 26%),
+    var(--void);
+}
+
+.work__intro {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+.work__title {
+  font-size: clamp(3.2rem, 8vw, 8.2rem);
+  max-width: 9ch;
+}
+
+.work__intro-copy {
+  justify-self: end;
+  max-width: 47ch;
+  padding-bottom: 0.6rem;
+  color: var(--bone-dim);
+  font-size: clamp(0.92rem, 1.15vw, 1rem);
+  line-height: 1.8;
+}
+
+.work__disclaimer {
+  margin-top: 1.3rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--acid);
+  color: var(--muted-2);
+  font-size: 0.72rem;
+  line-height: 1.65;
+}
+
+.work__disclaimer code {
+  color: var(--acid);
+  font-family: var(--body);
+  font-size: 0.68rem;
+}
+
+.work__list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4.5rem, 10vw, 9rem);
+  margin-top: clamp(4rem, 9vw, 8rem);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(270px, 0.72fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.project--2 {
+  grid-template-columns: minmax(270px, 0.72fr) minmax(0, 1.58fr);
+}
+
+.project--2 .project__visual-button {
+  order: 2;
+}
+
+.project--4 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.project--4 .project__visual-button {
+  order: 2;
+}
+
+.project__visual-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--panel);
+  text-align: left;
+  transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.project--4 .project__visual-button {
+  aspect-ratio: 1 / 1;
+}
+
+.project__visual-button:hover,
+.project__visual-button:focus-visible {
+  border-color: rgba(255, 77, 46, 0.42);
+  box-shadow: 0 34px 90px -45px rgba(255, 77, 46, 0.2);
+}
+
+.project__hover-label {
+  position: absolute;
+  z-index: 6;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.5rem 0.68rem;
+  border: 1px solid rgba(255, 77, 46, 0.55);
+  background: rgba(247, 241, 230, 0.65);
+  color: var(--acid);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.35s ease, transform 0.35s var(--ease);
+  backdrop-filter: blur(8px);
+}
+
+.project__visual-button:hover .project__hover-label,
+.project__visual-button:focus-visible .project__hover-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project__info {
+  min-width: 0;
+}
+
+.project__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.project__index {
+  color: var(--acid);
+  font-variant-numeric: tabular-nums;
+}
+
+.project__year {
+  margin-left: auto;
+  color: var(--muted-2);
+}
+
+.project__title-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+.project__title {
+  font-family: var(--display);
+  font-size: clamp(2.3rem, 4.4vw, 4.6rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  transition: color 0.35s ease;
+}
+
+.project__visual-button:hover + .project__info .project__title {
+  color: var(--acid);
+}
+
+.project__sample {
+  padding: 0.3rem 0.45rem;
+  border: 1px solid rgba(255, 77, 46, 0.32);
+  border-radius: 1px;
+  color: var(--acid);
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transform: translateY(-0.35rem);
+}
+
+.project__summary {
+  max-width: 42ch;
+  margin-top: 1.05rem;
+  color: var(--bone-dim);
+  font-size: clamp(0.86rem, 1.05vw, 0.95rem);
+  line-height: 1.75;
+}
+
+.project__info .tech-list {
+  margin-top: 1.35rem;
+}
+
+.project__info .text-link {
+  margin-top: 1.7rem;
+}
+
+.work__outro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: clamp(4rem, 8vw, 7rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted-2);
+  font-size: 0.8rem;
+}
